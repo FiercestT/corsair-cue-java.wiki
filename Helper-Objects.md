@@ -1,65 +1,103 @@
-### DeviceInfo Object
-
+### CorsairDevice
 ```java
-// Constructor
+// Getters
 
-DeviceInfo(CorsairDeviceInfo) // Uses JNA DTO object as constructor parameter.
+DeviceType getType()
 
-// Getter methods.
+String getModelName()
 
-DeviceType getDeviceType() // Gets the DeviceType of the current Device.
+PhysicalLayout getPhysicalLayout()
 
-String getModel() // Gets the device model as a String.
+LogicalLayout getLogicalLayout()
 
-PhysicalLayout getPhysicalLayout() // Physical layout of the keyboard or mouse.
+DeviceCaps getCapabilities()
 
-LogicalLayout getLogicalLayout() // Logical Layout of the keyboard as set in CUE settings.
+int getLedCount()
 
-int getCapsMask() // Mask that describes device capabilities, formas as logical 'or' of CorsairDeviceCaps enum values.
+List<CorsairChannel> getChannels() // Empty if the device doesn't have any channels.
 
-boolean hasCapability(DeviceCaps) // Does the device support capability for the specified DeviceCaps.
+byte[] getDeviceId() // The device's unique ID.
 ```
 
-### LedColor Object
 
+### Color
 ```java
-// Constructors
+//Constructors
 
-LedColor(CorsairLedColor) // Uses JNA DTO object as constructor parameter.
+Color(int r, int g, int b) // Create a color using rgb values.
 
-LedColor(LedId id, int r, int g, int b)
+Color(int hex) // Create a color using an int based hex color.
 
-LedColor(LedId id, java.awt.Color color)
+//Getters
 
-LedColor(LedPosition ledPosition, int r, int g, int b)
+int getR()
 
-LedColor(LedPosition ledPosition, java.awt.Color color)
+int getG()
 
-LedColor(int ledId, int r, int g, int b)
-
-LedColor(int ledId, java.awt.Color color)
-
-// Getter and Setter methods. Each method is independent comma separated. Parameter is of type.
-
-int getLedId(), getR(), getG(), getB() // Note: RGB are 0-255.
-
-void setLedId(int), setR(int), setG(int), setB(int) // Note: RGB are 0-255.
+int getB()
 ```
 
-### LedPosition Object
-
+### CorsairChannel
 ```java
-// Constructor
+//Getters
 
-LedPosition(CorsairLedPosition) // Uses JNA DTO object as constructor parameter.
+int getTotalLedsCount()
 
-// Getter and Setter methods. Each method is independent comma separated. Parameter is of type.
+int getDevicesCount()
 
-LedId getLedId(); // Gets the LedId of the key.
+List<CorsairChannelDevice> getDevices()
+```
 
-void setLedId(LedId)
+### CorsairChannelDevice
+```java
+//Getters
 
-double getTop(), getLeft(), getWidth(), getHeight() // Position of the key in mm.
+CorsairChannelDeviceType getType
 
-void setTop(double), setLeft(double), setWidth(double), setHeight(double)
+int getDeviceLedCount()
+```
+
+### CorsairLedPosition
+```java
+//Getters
+LedId getLedId()
+
+double getTop()
+
+double getLeft()
+
+double getHeight()
+
+double getWidth()
+```
+
+### CorsairProtocolDetails
+```java
+//Getters
+
+String getSdkVersion()
+
+String getServerVersion()
+
+int getSdkProtocolVersion()
+
+int getServerProtocolVersion()
+
+boolean isBreakingChanges()
+```
+
+
+### DeviceRemovedEvent
+```java
+// Does not have any fields at the moment. This feature is not working properly.
+```
+
+
+### KeyCallbackEvent
+```java
+//Getters
+
+KeyId getKeyId()
+
+boolean isPressed()
 ```
