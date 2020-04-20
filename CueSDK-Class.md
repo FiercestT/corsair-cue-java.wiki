@@ -1,28 +1,48 @@
 The CueSDK class is the main way of controlling your devices.
 
-### Creating the Object
-
+#### Constructors
 ```java
-CueSDK cue = new CueSDK(true);
-```
-
-#### Constructor
-```java
+CueSDK(CorsairAccessMode accessMode) //Creates a CueSDK and automatically activates a specified AccessMode. Can be null.
 CueSDK(boolean exclusiveLightingControl) // Creates a CueSDK with exclusive lighting control enabled or disabled.
-CueSDK() // Creates a CueSDK in shared lighting mode (CueSDK(false)).
+CueSDK() // Creates a CueSDK with no specific accessMode).
 ```
-Exclusive lighting control indicates whether you want the effects to take place with others (false) or to stop all other effects for your program (true).
 
 ### CueSDK Methods
 ```java
+
+//Utilities
+
 int getDeviceCount() // Gets the number of connected devices compatible with the Corsair CUE SDK.
 
-DeviceInfo getDeviceInfo(int deviceINdex) // Retrieve information about a connected device at its index.
+List<CorsairDevice> getDevices() // Gets a list of connected devices. Results are cached.
 
-List<LedPosition> getLedPositions() // Gets a list of available LED positions, including their id and physical properties.
+List<CorsairLedPosition> getLedPositions() // Gets a list of available CorsairLedPositions. Results are cached.
 
-void setLedsColors(Collection<LedColor> ledColors) // Set the color af several LEDS at the same time.
+void ResetCaches() // Clear the caches of getDevices() and getLedPositions(). NOTE: This is also called when a device is connected/disconnected automatically.
 
-void setLedColor(LedColor ledColor) // Set the color of a single LED.
+//Lighting
 
-java.awt.Color getLedColor(LedId ledId) // Get the color of a specific LED.
+void SetLedColors(Map<LedId, Color> colorMap) // Sets each LedId in the map to its mapped color.
+
+void SetLedColor(LedId id, Color color) // Sets the specified LedId to a Color.
+
+Color getLedColor(LedId id) // Gets the color of a specified LedId.
+
+//Control
+
+boolean RequestAccessControl(CorsairAccessMode accessMode) // Requests a specific CorsairAccessMode during runtime. Returns if the request was successful or not.
+
+boolean ReleaseAccessControl(CorsairAccessMode accessMode) // Releases a specific CorsairAccessMode during runtime. Returns if the request was successful or not.
+
+CorsairProtocolDetails GetSDKInfo() // Gets information regarding the SDK version.
+
+//Event Callbacks
+
+void RegisterKeypressCallback(Consumer<KeyCallbackEvent> callback) //Registers a callback whenever a G or M macro key is pressed. If one is already set, it will be overridden.
+
+void RegisterDeviceChangedCallback(Consumer<DeviceRemovedEvent> callback) // Registers a callback whenever a device is connected/disconnected. Currently does not distinguish between what was connected/disconnected. If one is already set, it will be overridden.
+
+void UnRegisterKeypressCallback() // Removes the KeyPress callback.
+
+void UnRegisterDeviceChangedCallback() // Removes the Device Status Changed callback.
+
