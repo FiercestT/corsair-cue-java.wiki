@@ -120,7 +120,7 @@ Prefixes:
 - `CLMM_*` = MouseMat
 - `CLM_*` = Mouse
 - `CLHSS_*` = Headset Stand
-- `CLDRAM_* = RAM Modules
+- `CLDRAM_*` = RAM Modules
 - `CLKLP_*` = Lighting Node Pro?
 - `CLD_*` = No Idea?
 - `CLI_*` = No Idea?
